@@ -1,3 +1,40 @@
+# Lele's Blog
+
+博客地址为 [lele.best](https://lele.best)。本站使用 Astro 和 Retypeset，推送到 `main` 后由 GitHub Actions 自动构建并发布到 GitHub Pages。
+
+## 在新电脑上开始写作
+
+安装 Git 和 Node.js 24，并使用有本仓库写权限的 GitHub 账号登录 Git。首次设置时，在你想存放博客的目录运行：
+
+```sh
+git clone https://github.com/ZichangYang/ZichangYang.github.io.git
+cd ZichangYang.github.io
+npm install --global pnpm@10.33.0
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+在浏览器打开 `http://localhost:4321` 预览博客。
+
+## 写作和发布
+
+1. 每次换电脑继续写之前，先在博客目录运行 `git pull --ff-only origin main`，获取另一台电脑推送的内容。
+2. 运行 `pnpm new-post notes/my-new-post` 创建文章，然后编辑 `src/content/posts/notes/my-new-post.md`。修改旧文章时直接编辑 `src/content/posts/` 下对应的 Markdown 文件。文章引用的本地图片也要一起提交。
+3. 写完后在本地预览并运行 `pnpm build`。确认通过后，提交文章和本次使用的图片，再推送到 GitHub。下面以只修改一篇 Markdown 文章为例。
+
+   ```sh
+   git status
+   git add -- src/content/posts/notes/my-new-post.md
+   git commit -m "Add my new post"
+   git push origin main
+   ```
+
+4. 在仓库的 [Actions](https://github.com/ZichangYang/ZichangYang.github.io/actions/workflows/deploy.yml) 页面查看发布状态，部署成功后刷新博客查看效果。
+
+仓库是公开的。`draft: true` 会让文章留在网站的发布列表之外，推送后仍可在 GitHub 看到文章源码。
+
+---
+
 # Retypeset
 
 ![Cover Image](assets/images/v1/retypeset-en-desktop.webp)
